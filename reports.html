@@ -3,491 +3,412 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Business Plan & Feasibility Report — Reality Simulator 2</title>
+  <title>Venture Feasibility & Execution Report | Reality Simulator</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --card: #121826;
-      --card-2: #172033;
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --accent: #38bdf8;
-      --accent-2: #22c55e;
-      --warn: #f59e0b;
-      --border: rgba(148, 163, 184, 0.18);
+      --bg-main: #0b0f19;
+      --bg-card: #111827;
+      --bg-subcard: #161f33;
+      --border-color: #1f2937;
+      --text-primary: #f9fafb;
+      --text-secondary: #9ca3af;
+      --accent-blue: #38bdf8;
+      --accent-gold: #fbbf24;
+      --accent-green: #34d399;
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     }
 
     body {
-      background: var(--bg);
-      color: var(--text);
-      padding: 28px 18px 64px;
+      background-color: var(--bg-main);
+      color: var(--text-primary);
+      padding: 24px;
       line-height: 1.6;
     }
 
     .container {
-      max-width: 1040px;
+      max-width: 1000px;
       margin: 0 auto;
     }
 
-    .top-bar {
+    /* Status Bar */
+    .status-bar {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 12px;
+      padding: 14px 20px;
       display: flex;
-      flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
+      flex-wrap: wrap;
       gap: 12px;
       margin-bottom: 24px;
-      padding-bottom: 14px;
-      border-bottom: 1px solid var(--border);
     }
 
-    .top-bar a {
-      color: var(--muted);
-      text-decoration: none;
-      margin-right: 14px;
+    .badge-free {
+      background: rgba(251, 191, 36, 0.15);
+      color: var(--accent-gold);
+      border: 1px solid rgba(251, 191, 36, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .badge-paid {
+      background: rgba(52, 211, 153, 0.15);
+      color: var(--accent-green);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    .sample-banner {
+      background: rgba(56, 189, 248, 0.1);
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      color: #bae6fd;
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 20px;
       font-size: 0.92rem;
-    }
-
-    .top-bar a:hover {
-      color: var(--text);
-    }
-
-    .actions {
       display: flex;
+      justify-content: space-between;
+      align-items: center;
       flex-wrap: wrap;
       gap: 10px;
     }
 
-    button {
-      border: 1px solid var(--border);
-      background: var(--card-2);
-      color: var(--text);
-      padding: 9px 14px;
-      border-radius: 10px;
+    .sample-banner a {
+      color: var(--accent-blue);
       font-weight: 600;
-      font-size: 0.88rem;
-      cursor: pointer;
+      text-decoration: underline;
     }
 
-    button.primary {
-      background: var(--accent);
-      color: #06101d;
-      border-color: var(--accent);
+    /* Main Report Card */
+    .report-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: 16px;
+      padding: 28px;
+      margin-bottom: 24px;
     }
 
-    button.upgrade {
-      background: var(--accent-2);
-      color: #05160c;
-      border-color: var(--accent-2);
+    .report-title {
+      font-size: 1.65rem;
+      font-weight: 700;
+      margin-bottom: 6px;
     }
 
-    button:disabled {
-      opacity: 0.45;
-      cursor: not-allowed;
-    }
-
-    .status-strip {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 12px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 14px 18px;
+    .report-subtitle {
+      color: var(--text-secondary);
+      font-size: 0.92rem;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border-color);
       margin-bottom: 22px;
     }
 
-    .pill {
-      display: inline-block;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 0.8rem;
-      font-weight: 700;
-    }
-
-    .pill-free {
-      background: rgba(245, 158, 11, 0.18);
-      color: #fcd34d;
-    }
-
-    .pill-paid {
-      background: rgba(34, 197, 94, 0.18);
-      color: #86efac;
-    }
-
-    .report-sheet {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 28px;
-    }
-
-    .report-header {
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 18px;
-      margin-bottom: 24px;
-    }
-
-    .report-header h1 {
-      font-size: 1.75rem;
-      margin-bottom: 6px;
-    }
-
-    .meta {
-      color: var(--muted);
-      font-size: 0.9rem;
-    }
-
-    .kpi-grid {
+    .metrics-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 14px;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
       margin-bottom: 26px;
     }
 
-    .kpi {
-      background: var(--card-2);
-      border: 1px solid var(--border);
+    .metric-box {
+      background: var(--bg-subcard);
+      border: 1px solid var(--border-color);
       border-radius: 12px;
-      padding: 14px;
+      padding: 18px;
     }
 
-    .kpi .label {
-      color: var(--muted);
-      font-size: 0.82rem;
-    }
-
-    .kpi .val {
-      font-size: 1.25rem;
-      font-weight: 700;
-      margin-top: 4px;
-    }
-
-    .section {
-      margin-bottom: 24px;
-    }
-
-    .section h2 {
-      font-size: 1.2rem;
-      color: var(--accent);
-      margin-bottom: 10px;
-    }
-
-    .section ul {
-      padding-left: 20px;
-      color: #e2e8f0;
-    }
-
-    .section li {
+    .metric-label {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
       margin-bottom: 6px;
     }
 
+    .metric-value {
+      font-size: 1.4rem;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .section-heading {
+      color: var(--accent-blue);
+      font-size: 1.1rem;
+      font-weight: 600;
+      margin-bottom: 10px;
+      margin-top: 20px;
+    }
+
+    .section-text {
+      color: #d1d5db;
+      font-size: 0.96rem;
+      margin-bottom: 16px;
+    }
+
+    /* Paywall Box */
     .paywall-box {
-      margin-top: 18px;
-      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(34, 197, 94, 0.12));
-      border: 1px dashed rgba(56, 189, 248, 0.55);
-      border-radius: 16px;
-      padding: 24px;
+      background: linear-gradient(145deg, #111827, #172033);
+      border: 1px dashed rgba(251, 191, 36, 0.5);
+      border-radius: 14px;
+      padding: 28px;
       text-align: center;
+      margin-top: 24px;
     }
 
     .paywall-box h3 {
+      color: var(--accent-gold);
+      margin-bottom: 10px;
       font-size: 1.25rem;
-      margin-bottom: 8px;
     }
 
     .paywall-box p {
-      color: var(--muted);
-      max-width: 620px;
-      margin: 0 auto 16px;
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 0 auto 20px;
+      font-size: 0.95rem;
     }
 
-    .dev-bar {
-      margin-top: 22px;
-      padding: 12px 16px;
-      border-radius: 12px;
-      background: rgba(255, 255, 255, 0.03);
-      border: 1px solid var(--border);
+    .btn-primary {
+      background: var(--accent-blue);
+      color: #0b0f19;
+      border: none;
+      padding: 12px 24px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-block;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--text-secondary);
+      border: 1px solid var(--border-color);
+      padding: 8px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.85rem;
+    }
+
+    .full-content {
+      display: none;
+      margin-top: 20px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border-color);
+    }
+
+    .action-bar {
       display: flex;
-      flex-wrap: wrap;
-      align-items: center;
       justify-content: space-between;
+      align-items: center;
+      margin-top: 20px;
+      flex-wrap: wrap;
       gap: 10px;
-      font-size: 0.84rem;
-      color: var(--muted);
     }
 
     @media print {
-      body {
-        background: #ffffff;
-        color: #111827;
-        padding: 0;
-      }
-      .top-bar,
-      .actions,
-      .status-strip,
-      .paywall-box,
-      .dev-bar,
-      .no-print {
+      .status-bar, .sample-banner, .paywall-box, .action-bar {
         display: none !important;
       }
-      .report-sheet {
+      body {
         background: #ffffff;
-        color: #111827;
-        border: none;
-        padding: 0;
+        color: #000000;
       }
-      .kpi {
-        background: #f8fafc;
-        border: 1px solid #cbd5e1;
+      .report-card, .metric-box {
+        background: #ffffff;
+        border: 1px solid #cccccc;
+        color: #000000;
       }
-      .section h2 {
-        color: #0f172a;
-      }
-      .section ul {
-        color: #1f2937;
+      .metric-value, .section-text {
+        color: #000000;
       }
     }
   </style>
 </head>
 <body>
   <div class="container">
-    <header class="top-bar">
-      <div>
-        <a href="dashboard.html">Dashboard</a>
-        <a href="financial-simulator.html">Financial Sim</a>
-        <a href="growth-hub.html">Growth Hub</a>
-        <a href="pricing.html">Pricing</a>
-      </div>
-      <div class="actions">
-        <button type="button" class="primary" id="printBtn">Print / Save PDF</button>
-        <button type="button" class="upgrade" id="upgradeTopBtn">Upgrade Plan</button>
-      </div>
-    </header>
-
-    <div class="status-strip">
+    <!-- Plan Status Header -->
+    <div class="status-bar">
       <div>
         <strong>Plan Status:</strong>
-        <span id="planBadge" class="pill pill-free">Free Preview</span>
+        <span id="planBadge" class="badge-free">Free Preview</span>
       </div>
-      <div id="planSummaryText" class="meta">Full Business Plan, Feasibility Study &amp; Printing locked on Free plan.</div>
+      <div id="planNotice" style="color: var(--text-secondary); font-size: 0.9rem;">
+        Restricted: Showing limited preview only. Upgrade to unlock full report & printing.
+      </div>
     </div>
 
-    <main class="report-sheet" id="reportContainer"></main>
+    <!-- Sample Data Notice (Shown only if no user simulation exists in localStorage) -->
+    <div id="sampleBanner" class="sample-banner" style="display: none;">
+      <span>ℹ️ You are viewing an illustrative <strong>Sample Project</strong>. Run your own simulation to see your custom numbers.</span>
+      <a href="index.html">Simulate Your Venture →</a>
+    </div>
 
-    <div class="dev-bar">
-      <span>Preview Mode Switcher (for testing access rules):</span>
-      <div style="display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" id="simFreeBtn">Test Free Plan</button>
-        <button type="button" id="simPaidBtn">Test Paid Plan (Growth &amp; Match)</button>
+    <!-- Main Report Container -->
+    <div class="report-card">
+      <h1 class="report-title" id="ventureTitle">Sample Venture Concept — Executive Preview</h1>
+      <p class="report-subtitle" id="ventureMeta">Sector: Food & Beverage (Sample) · Target Market: Local Retail</p>
+
+      <!-- Key Metrics -->
+      <div class="metrics-grid">
+        <div class="metric-box">
+          <div class="metric-label">Estimated Launch Budget</div>
+          <div class="metric-value" id="metricCapital">120,000 EGP</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Monthly Operating Costs</div>
+          <div class="metric-value" id="metricFixed">18,500 EGP / mo</div>
+        </div>
+        <div class="metric-box">
+          <div class="metric-label">Break-Even Target</div>
+          <div class="metric-value" id="metricBreakeven">~420 units / mo</div>
+        </div>
+      </div>
+
+      <!-- Free Executive Summary -->
+      <h2 class="section-heading">Executive Summary (Preview)</h2>
+      <p class="section-text" id="executiveSummary">
+        This preliminary feasibility snapshot evaluates initial capital allocation, monthly fixed overhead, and baseline unit economics required to reach operational break-even before scaling.
+      </p>
+
+      <!-- Paywall Section for Free Users -->
+      <div id="paywallSection" class="paywall-box">
+        <h3>Unlock Full Feasibility Study, Execution Plan & PDF Print</h3>
+        <p>
+          Upgrade to a paid plan to access detailed 12-month cash flow projections, risk mitigation matrix, verified supplier & consultant matching, and print-ready PDF export.
+        </p>
+        <a href="pricing.html" class="btn-primary">View Plans & Upgrade</a>
+      </div>
+
+      <!-- Full Report Content (Unlocked for Paid Plans) -->
+      <div id="fullReportContent" class="full-content">
+        <h2 class="section-heading">1. Detailed Financial & Cash Flow Breakdown</h2>
+        <p class="section-text" id="financialDetails">
+          Includes working capital buffer (15% contingency), unit contribution margin analysis, and sensitivity modeling under conservative (-20% demand) and target scenarios.
+        </p>
+
+        <h2 class="section-heading">2. Operational Roadmap & Execution Milestones</h2>
+        <p class="section-text">
+          Phase 1 (Weeks 1–3): Licensing, vendor contracting, and core setup. Phase 2 (Weeks 4–6): Soft launch and unit cost calibration. Phase 3 (Months 2–3): Customer acquisition scaling toward break-even volume.
+        </p>
+
+        <h2 class="section-heading">3. Risk Assessment & Supplier Matching</h2>
+        <p class="section-text">
+          Key operational risks (supply price volatility and initial customer acquisition cost) are mitigated via fixed-rate supplier agreements and staged inventory purchasing.
+        </p>
+
+        <div style="margin-top: 20px;">
+          <button onclick="window.print()" class="btn-primary">Print / Save Full Report (PDF)</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Navigation & Demo Controls -->
+    <div class="action-bar">
+      <a href="index.html" class="btn-secondary">← Back to Simulator</a>
+      <div>
+        <button onclick="setDemoPlan('free')" class="btn-secondary">Preview Free Mode</button>
+        <button onclick="setDemoPlan('basic')" class="btn-secondary">Test Paid Plan</button>
       </div>
     </div>
   </div>
 
   <script>
-    const STORAGE_PLAN_KEY = "rs2_active_plan";
+    // 1. Load user's actual simulation data from localStorage if available
+    function loadVentureData() {
+      const possibleKeys = ['simulationData', 'latestSimulation', 'ventureData', 'realitySimulatorResult'];
+      let userData = null;
 
-    function loadPlan() {
-      const saved = JSON.parse(localStorage.getItem(STORAGE_PLAN_KEY) || "null");
-      if (saved && saved.id) return saved;
-      return {
-        id: "free",
-        name: "Free Preview",
-        fullReport: false,
-        canPrint: false
-      };
-    }
-
-    function setPlan(planObj) {
-      localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(planObj));
-      renderReport();
-    }
-
-    function collectProjectData() {
-      const biz = JSON.parse(localStorage.getItem("rs2_business_info") || "null") || {};
-      const fin = JSON.parse(localStorage.getItem("rs2_financial_data") || "null") || {};
-      const bud = JSON.parse(localStorage.getItem("rs2_budget_data") || "null") || {};
-
-      return {
-        projectName: biz.name || "Reality Simulator Venture Concept",
-        sector: biz.sector || "Commercial / Service Venture",
-        targetMarket: biz.market || "Egypt & Regional Growth Market",
-        startupCapital: fin.startupCapital || "185,000 EGP (MVP Path)",
-        monthlyOpex: fin.monthlyOpex || "26,000 EGP / month",
-        breakEvenOrders: fin.breakEvenOrders || "~31 orders / month",
-        marketingShare: bud.marketing || "35%",
-        operationsShare: bud.operations || "40%",
-        contingencyShare: bud.contingency || "25%"
-      };
-    }
-
-    function renderReport() {
-      const plan = loadPlan();
-      const isPaid = Boolean(plan.fullReport) && plan.id !== "free";
-      const canPrint = Boolean(plan.canPrint) && plan.id !== "free";
-      const data = collectProjectData();
-
-      const badge = document.getElementById("planBadge");
-      const summaryText = document.getElementById("planSummaryText");
-      const printBtn = document.getElementById("printBtn");
-      const container = document.getElementById("reportContainer");
-
-      badge.textContent = plan.name;
-      badge.className = `pill ${isPaid ? "pill-paid" : "pill-free"}`;
-
-      summaryText.textContent = isPaid
-        ? `Unlocked: Full Business Plan, Feasibility Study & Print Export (${plan.name}).`
-        : "Restricted: Showing limited preview only. Upgrade to unlock full report & printing.";
-
-      printBtn.disabled = !canPrint;
-      printBtn.title = canPrint ? "Print or save report as PDF" : "Printing is available on paid plans only";
-
-      if (!isPaid) {
-        container.innerHTML = `
-          <div class="report-header">
-            <h1>${data.projectName} — Executive Preview</h1>
-            <div class="meta">Sector: ${data.sector} · Target Market: ${data.targetMarket}</div>
-          </div>
-
-          <div class="kpi-grid">
-            <div class="kpi">
-              <div class="label">Estimated Launch Path</div>
-              <div class="val">${data.startupCapital}</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Monthly Fixed Run-Rate</div>
-              <div class="val">${data.monthlyOpex}</div>
-            </div>
-            <div class="kpi">
-              <div class="label">Break-Even Target</div>
-              <div class="val">${data.breakEvenOrders}</div>
-            </div>
-          </div>
-
-          <div class="section">
-            <h2>Executive Summary (Preview)</h2>
-            <p>
-              This venture concept focuses on validating demand and unit economics before committing to full-scale
-              expansion, pairing structured financial assumptions with practical execution steps.
-            </p>
-          </div>
-
-          <div class="paywall-box">
-            <h3>Full Business Plan, Feasibility Study &amp; Printing Are Locked</h3>
-            <p>
-              Upgrade to a paid plan to view the complete market &amp; operational feasibility study, detailed business
-              plan, supplier/consultant recommendations, and clean print/PDF export.
-            </p>
-            <button type="button" class="upgrade" onclick="window.location.href='pricing.html'">
-              View Paid Plans &amp; Unlock Full Report
-            </button>
-          </div>
-        `;
-        return;
+      for (const key of possibleKeys) {
+        const raw = localStorage.getItem(key);
+        if (raw) {
+          try {
+            const parsed = JSON.parse(raw);
+            if (parsed && typeof parsed === 'object') {
+              userData = parsed;
+              break;
+            }
+          } catch (e) {
+            // Ignore malformed JSON
+          }
+        }
       }
 
-      container.innerHTML = `
-        <div class="report-header">
-          <h1>${data.projectName} — Complete Business Plan &amp; Feasibility Study</h1>
-          <div class="meta">
-            Plan: <strong>${plan.name}</strong> · Sector: ${data.sector} · Target Market: ${data.targetMarket}
-          </div>
-        </div>
+      const sampleBanner = document.getElementById('sampleBanner');
 
-        <div class="kpi-grid">
-          <div class="kpi">
-            <div class="label">Capital Path (CapEx)</div>
-            <div class="val">${data.startupCapital}</div>
-          </div>
-          <div class="kpi">
-            <div class="label">Monthly Fixed Costs</div>
-            <div class="val">${data.monthlyOpex}</div>
-          </div>
-          <div class="kpi">
-            <div class="label">Break-Even Volume</div>
-            <div class="val">${data.breakEvenOrders}</div>
-          </div>
-          <div class="kpi">
-            <div class="label">Budget Split (Mkt/Ops/Res)</div>
-            <div class="val">${data.marketingShare} / ${data.operationsShare} / ${data.contingencyShare}</div>
-          </div>
-        </div>
+      if (userData) {
+        // Hide sample banner because this is the customer's real simulation
+        sampleBanner.style.display = 'none';
 
-        <div class="section">
-          <h2>1. Executive Summary</h2>
-          <ul>
-            <li><strong>Value Proposition:</strong> Delivers structured simulation, financial clarity, and actionable launch steps tailored to ${data.targetMarket}.</li>
-            <li><strong>Commercial Model:</strong> Tiered subscription &amp; service model supporting self-serve reports plus guided consultant and supplier matching.</li>
-            <li><strong>Phased Rollout:</strong> Start lean with validated unit economics, then scale marketing and advisory capacity as conversion stabilizes.</li>
-          </ul>
-        </div>
+        const name = userData.projectName || userData.name || userData.title || 'Your Simulated Venture';
+        const sector = userData.sector || userData.industry || 'Custom Business Model';
+        const market = userData.market || userData.location || 'Target Market';
+        const currency = userData.currency || 'EGP';
 
-        <div class="section">
-          <h2>2. Feasibility Study</h2>
-          <ul>
-            <li><strong>Market &amp; Demand Feasibility:</strong> Targets clear pain points around pre-launch planning, cost estimation, and vendor selection.</li>
-            <li><strong>Technical &amp; Operational Feasibility:</strong> Runs on lightweight web/Node architecture with modular data persistence and guided workflows.</li>
-            <li><strong>Financial Feasibility:</strong> High software contribution margin balanced against disciplined fixed costs and controlled consultant payouts.</li>
-          </ul>
-        </div>
+        const capital = userData.capital || userData.initialCapital || userData.budget;
+        const fixedCost = userData.fixedCosts || userData.monthlyCost || userData.expenses;
+        const breakeven = userData.breakeven || userData.breakEvenUnits || userData.breakEven;
+        const summary = userData.summary || userData.description;
 
-        <div class="section">
-          <h2>3. Business Plan &amp; Execution Roadmap</h2>
-          <ul>
-            <li><strong>Phase 1 (Launch &amp; Validation):</strong> Publish core flows, validate pricing conversion in EGP/USD, and onboard initial users.</li>
-            <li><strong>Phase 2 (Growth &amp; Matching):</strong> Activate structured supplier shortlisting and business consultant review/location recommendations.</li>
-            <li><strong>Phase 3 (Optimization):</strong> Track CAC vs. LTV, refine tier boundaries, and expand high-margin packages.</li>
-          </ul>
-        </div>
+        document.getElementById('ventureTitle').textContent = `${name} — Feasibility Report`;
+        document.getElementById('ventureMeta').textContent = `Sector: ${sector} · Target Market: ${market}`;
 
-        <div class="section">
-          <h2>4. Key Risks &amp; Mitigation</h2>
-          <ul>
-            <li><strong>Customer Acquisition Cost (CAC) Creep:</strong> Cap paid acquisition spend until conversion and retention metrics are proven.</li>
-            <li><strong>Consultant / Vendor Cost Overruns:</strong> Keep human advisory and location matching tied to higher tiers or explicit payouts/add-ons.</li>
-            <li><strong>Data Persistence &amp; Reliability:</strong> Maintain clean backups, environment secret hygiene, and regular deployment checks.</li>
-          </ul>
-        </div>
-      `;
+        if (capital) document.getElementById('metricCapital').textContent = `${Number(capital).toLocaleString()} ${currency}`;
+        if (fixedCost) document.getElementById('metricFixed').textContent = `${Number(fixedCost).toLocaleString()} ${currency} / mo`;
+        if (breakeven) document.getElementById('metricBreakeven').textContent = `${breakeven}`;
+        if (summary) document.getElementById('executiveSummary').textContent = summary;
+      } else {
+        // Show clear sample data (never internal business metrics)
+        sampleBanner.style.display = 'flex';
+        document.getElementById('ventureTitle').textContent = 'Sample Project: Specialty Coffee Kiosk — Preview';
+        document.getElementById('ventureMeta').textContent = 'Sector: Food & Beverage (Illustrative Example) · Target Market: Urban Retail';
+        document.getElementById('metricCapital').textContent = '120,000 EGP';
+        document.getElementById('metricFixed').textContent = '18,500 EGP / mo';
+        document.getElementById('metricBreakeven').textContent = '~420 cups / mo';
+      }
     }
 
-    document.getElementById("printBtn").addEventListener("click", () => {
-      const plan = loadPlan();
-      if (!plan.canPrint || plan.id === "free") {
-        window.location.href = "pricing.html";
-        return;
+    // 2. Enforce Free vs Paid plan visibility
+    function applyPlanAccess() {
+      const plan = (localStorage.getItem('userPlan') || 'free').toLowerCase();
+      const isPaid = ['basic', 'growth', 'consultant', 'enterprise', 'pro', 'paid'].includes(plan);
+
+      const badge = document.getElementById('planBadge');
+      const notice = document.getElementById('planNotice');
+      const paywall = document.getElementById('paywallSection');
+      const fullContent = document.getElementById('fullReportContent');
+
+      if (isPaid) {
+        badge.textContent = `Active Plan: ${plan.toUpperCase()}`;
+        badge.className = 'badge-paid';
+        notice.textContent = 'Full Access Unlocked: Complete feasibility report and PDF printing enabled.';
+        paywall.style.display = 'none';
+        fullContent.style.display = 'block';
+      } else {
+        badge.textContent = 'Free Preview';
+        badge.className = 'badge-free';
+        notice.textContent = 'Restricted: Showing limited preview only. Upgrade to unlock full report & printing.';
+        paywall.style.display = 'block';
+        fullContent.style.display = 'none';
       }
-      window.print();
-    });
+    }
 
-    document.getElementById("upgradeTopBtn").addEventListener("click", () => {
-      window.location.href = "pricing.html";
-    });
+    function setDemoPlan(planName) {
+      localStorage.setItem('userPlan', planName);
+      applyPlanAccess();
+    }
 
-    document.getElementById("simFreeBtn").addEventListener("click", () => {
-      setPlan({ id: "free", name: "Free Preview", fullReport: false, canPrint: false });
-    });
-
-    document.getElementById("simPaidBtn").addEventListener("click", () => {
-      setPlan({
-        id: "growth",
-        name: "Growth & Match",
-        priceEGP: 1299,
-        priceUSD: 26,
-        fullReport: true,
-        canPrint: true
-      });
-    });
-
-    renderReport();
+    loadVentureData();
+    applyPlanAccess();
   </script>
 </body>
 </html>
