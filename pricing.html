@@ -1,0 +1,532 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pricing & Plans — Reality Simulator 2</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #121826;
+      --card-2: #172033;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #22c55e;
+      --warn: #f59e0b;
+      --border: rgba(148, 163, 184, 0.18);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: Inter, system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+    }
+
+    body {
+      background: radial-gradient(circle at top, #132038 0%, var(--bg) 55%);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 32px 18px 64px;
+    }
+
+    .container {
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+
+    header.top-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 32px;
+    }
+
+    .brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      letter-spacing: 0.3px;
+      color: var(--text);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 0.92rem;
+      padding: 6px 10px;
+      border-radius: 8px;
+    }
+
+    .nav-links a:hover {
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.05);
+    }
+
+    .hero {
+      text-align: center;
+      max-width: 780px;
+      margin: 0 auto 28px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.8rem, 3.5vw, 2.6rem);
+      margin-bottom: 12px;
+      line-height: 1.2;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 34px;
+    }
+
+    .currency-toggle {
+      display: inline-flex;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 4px;
+    }
+
+    .currency-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      padding: 8px 16px;
+      border-radius: 9px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .currency-btn.active {
+      background: var(--accent);
+      color: #06101d;
+    }
+
+    .active-plan-banner {
+      background: rgba(34, 197, 94, 0.12);
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      color: #bbf7d0;
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(225px, 1fr));
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .plan-card {
+      background: linear-gradient(180deg, var(--card-2) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 22px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .plan-card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(56, 189, 248, 0.45);
+    }
+
+    .plan-card.popular {
+      border-color: var(--accent);
+      box-shadow: 0 12px 30px rgba(56, 189, 248, 0.12);
+    }
+
+    .badge {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+      width: fit-content;
+    }
+
+    .badge-free {
+      background: rgba(148, 163, 184, 0.18);
+      color: #cbd5e1;
+    }
+
+    .badge-paid {
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+    }
+
+    .badge-popular {
+      background: rgba(34, 197, 94, 0.18);
+      color: #86efac;
+    }
+
+    .plan-name {
+      font-size: 1.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+
+    .plan-tagline {
+      color: var(--muted);
+      font-size: 0.86rem;
+      min-height: 38px;
+      margin-bottom: 14px;
+    }
+
+    .price-box {
+      margin-bottom: 18px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .price-main {
+      font-size: 1.85rem;
+      font-weight: 800;
+    }
+
+    .price-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    .features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      margin-bottom: 22px;
+      font-size: 0.88rem;
+    }
+
+    .features li {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      line-height: 1.4;
+    }
+
+    .ok {
+      color: var(--accent-2);
+      font-weight: 700;
+    }
+
+    .locked {
+      color: var(--warn);
+      font-weight: 700;
+    }
+
+    .select-btn {
+      width: 100%;
+      padding: 11px 14px;
+      border-radius: 11px;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      background: rgba(56, 189, 248, 0.14);
+      color: var(--text);
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .select-btn:hover {
+      background: var(--accent);
+      color: #06101d;
+    }
+
+    .select-btn.primary {
+      background: var(--accent);
+      color: #06101d;
+      border-color: var(--accent);
+    }
+
+    .select-btn.primary:hover {
+      opacity: 0.92;
+    }
+
+    .note {
+      margin-top: 28px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 20px;
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="top-bar">
+      <a class="brand" href="index.html">Reality Simulator 2</a>
+      <nav class="nav-links">
+        <a href="dashboard.html">Dashboard</a>
+        <a href="financial-simulator.html">Financial Sim</a>
+        <a href="growth-hub.html">Growth Hub</a>
+        <a href="reports.html">Reports</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <h1>Choose Your Plan</h1>
+      <p>
+        Start with a limited preview for free, or upgrade to unlock full Business Plans &amp; Feasibility Studies,
+        print-ready exports, supplier matching, and business consultant recommendations.
+      </p>
+    </section>
+
+    <div class="controls">
+      <div class="currency-toggle" role="group" aria-label="Currency selector">
+        <button type="button" class="currency-btn active" data-currency="EGP">EGP (ج.م)</button>
+        <button type="button" class="currency-btn" data-currency="USD">USD ($)</button>
+      </div>
+      <div class="active-plan-banner" id="activePlanBanner">Current Plan: Free Preview</div>
+    </div>
+
+    <section class="grid" id="plansGrid"></section>
+
+    <div class="note">
+      <strong>Report &amp; Printing Policy:</strong> Full multi-section reports (Business Plan + Feasibility Study) and
+      print/PDF export are included in paid plans only. Free Preview shows a restricted summary and locks full report
+      sections and printing. Consultant reviews/location recommendations and supplier matching scale with higher tiers.
+    </div>
+  </div>
+
+  <script>
+    const PLANS = [
+      {
+        id: "free",
+        name: "Free Preview",
+        badge: "Free Trial",
+        badgeClass: "badge-free",
+        popular: false,
+        tagline: "Quick simulator preview with restricted report access.",
+        priceEGP: 0,
+        priceUSD: 0,
+        billing: "No card required",
+        fullReport: false,
+        canPrint: false,
+        cta: "Continue with Free",
+        features: [
+          { text: "Basic simulation overview", ok: true },
+          { text: "Restricted report preview only", ok: true },
+          { text: "Full Business Plan & Feasibility Study", ok: false },
+          { text: "Report printing & export", ok: false },
+          { text: "Consultant & supplier matching", ok: false }
+        ]
+      },
+      {
+        id: "basic",
+        name: "Basic Report",
+        badge: "Starter",
+        badgeClass: "badge-paid",
+        popular: false,
+        tagline: "Structured starter report & printable summary.",
+        priceEGP: 599,
+        priceUSD: 12,
+        billing: "per report / month",
+        fullReport: true,
+        canPrint: true,
+        cta: "Select Basic Report",
+        features: [
+          { text: "Full structured starter report", ok: true },
+          { text: "Print & PDF export enabled", ok: true },
+          { text: "Core budget & financial snapshot", ok: true },
+          { text: "Initial growth & layout guidance", ok: true },
+          { text: "Priority consultant & supplier match", ok: false }
+        ]
+      },
+      {
+        id: "growth",
+        name: "Growth & Match",
+        badge: "Most Popular",
+        badgeClass: "badge-popular",
+        popular: true,
+        tagline: "Full Business Plan + Feasibility Study + matching.",
+        priceEGP: 1299,
+        priceUSD: 26,
+        billing: "per month",
+        fullReport: true,
+        canPrint: true,
+        cta: "Select Growth & Match",
+        features: [
+          { text: "Complete Business Plan & Feasibility Study", ok: true },
+          { text: "Print & PDF export enabled", ok: true },
+          { text: "Marketing & budget allocation plan", ok: true },
+          { text: "Supplier & marketing team matching", ok: true },
+          { text: "Consultant request access", ok: true }
+        ]
+      },
+      {
+        id: "consultant",
+        name: "Consultant Pro",
+        badge: "Advisory",
+        badgeClass: "badge-paid",
+        popular: false,
+        tagline: "Deep feasibility + consultant location & review guidance.",
+        priceEGP: 2499,
+        priceUSD: 50,
+        billing: "per month",
+        fullReport: true,
+        canPrint: true,
+        cta: "Select Consultant Pro",
+        features: [
+          { text: "Comprehensive Business Plan & Feasibility", ok: true },
+          { text: "Clean print & executive report format", ok: true },
+          { text: "Business consultant review & location tips", ok: true },
+          { text: "Priority supplier & vendor shortlisting", ok: true },
+          { text: "Scenario comparison insights", ok: true }
+        ]
+      },
+      {
+        id: "enterprise",
+        name: "Enterprise & Scale",
+        badge: "Scale",
+        badgeClass: "badge-paid",
+        popular: false,
+        tagline: "Multi-project reports, unlimited printing & scale support.",
+        priceEGP: 4999,
+        priceUSD: 100,
+        billing: "per month",
+        fullReport: true,
+        canPrint: true,
+        cta: "Select Enterprise",
+        features: [
+          { text: "Unlimited reports & printing", ok: true },
+          { text: "Full Business Plan & Feasibility suite", ok: true },
+          { text: "Dedicated consultant & supplier curation", ok: true },
+          { text: "Multi-scenario & expansion planning", ok: true },
+          { text: "Direct onboarding & priority support", ok: true }
+        ]
+      }
+    ];
+
+    const STORAGE_CURRENCY_KEY = "rs2_currency";
+    const STORAGE_PLAN_KEY = "rs2_active_plan";
+
+    let currentCurrency = localStorage.getItem(STORAGE_CURRENCY_KEY) || "EGP";
+
+    function formatPrice(plan, currency) {
+      if (currency === "USD") {
+        return plan.priceUSD === 0 ? "$0" : `$${plan.priceUSD.toLocaleString()}`;
+      }
+      return plan.priceEGP === 0 ? "0 EGP" : `${plan.priceEGP.toLocaleString()} EGP`;
+    }
+
+    function getActivePlan() {
+      const saved = JSON.parse(localStorage.getItem(STORAGE_PLAN_KEY) || "null");
+      return saved || PLANS[0];
+    }
+
+    function renderBanner() {
+      const active = getActivePlan();
+      const banner = document.getElementById("activePlanBanner");
+      banner.textContent = `Current Plan: ${active.name} (${active.id === "free" ? "Preview Only" : "Full Report & Print Unlocked"})`;
+    }
+
+    function selectPlan(plan) {
+      const payload = {
+        id: plan.id,
+        name: plan.name,
+        priceEGP: plan.priceEGP,
+        priceUSD: plan.priceUSD,
+        fullReport: plan.fullReport,
+        canPrint: plan.canPrint,
+        selectedAt: new Date().toISOString()
+      };
+      localStorage.setItem(STORAGE_PLAN_KEY, JSON.stringify(payload));
+      localStorage.setItem(STORAGE_CURRENCY_KEY, currentCurrency);
+      renderBanner();
+
+      if (plan.id === "free") {
+        window.location.href = "reports.html";
+      } else {
+        const params = new URLSearchParams({
+          plan: plan.id,
+          currency: currentCurrency,
+          amountEGP: String(plan.priceEGP),
+          amountUSD: String(plan.priceUSD)
+        });
+        window.location.href = `checkout.html?${params.toString()}`;
+      }
+    }
+
+    function renderPlans() {
+      const grid = document.getElementById("plansGrid");
+      grid.innerHTML = "";
+
+      PLANS.forEach((plan) => {
+        const card = document.createElement("article");
+        card.className = `plan-card${plan.popular ? " popular" : ""}`;
+
+        const featuresHtml = plan.features
+          .map(
+            (f) =>
+              `<li><span class="${f.ok ? "ok" : "locked"}">${f.ok ? "✓" : "✕"}</span><span>${f.text}</span></li>`
+          )
+          .join("");
+
+        card.innerHTML = `
+          <div>
+            <span class="badge ${plan.badgeClass}">${plan.badge}</span>
+            <div class="plan-name">${plan.name}</div>
+            <div class="plan-tagline">${plan.tagline}</div>
+            <div class="price-box">
+              <div class="price-main">${formatPrice(plan, currentCurrency)}</div>
+              <div class="price-sub">${plan.billing}</div>
+            </div>
+            <ul class="features">${featuresHtml}</ul>
+          </div>
+          <button type="button" class="select-btn ${plan.popular ? "primary" : ""}">${plan.cta}</button>
+        `;
+
+        card.querySelector(".select-btn").addEventListener("click", () => selectPlan(plan));
+        grid.appendChild(card);
+      });
+    }
+
+    document.querySelectorAll(".currency-btn").forEach((btn) => {
+      btn.classList.toggle("active", btn.dataset.currency === currentCurrency);
+      btn.addEventListener("click", () => {
+        currentCurrency = btn.dataset.currency;
+        localStorage.setItem(STORAGE_CURRENCY_KEY, currentCurrency);
+        document.querySelectorAll(".currency-btn").forEach((b) =>
+          b.classList.toggle("active", b.dataset.currency === currentCurrency)
+        );
+        renderPlans();
+      });
+    });
+
+    renderBanner();
+    renderPlans();
+  </script>
+</body>
+</html>

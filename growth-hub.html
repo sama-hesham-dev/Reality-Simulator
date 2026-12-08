@@ -1,0 +1,628 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing & Suppliers Hub | Reality Simulator</title>
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    padding: 25px 15px 40px;
+    font-family: Arial, sans-serif;
+    background: #101827;
+    color: white;
+}
+.container { max-width: 1100px; margin: auto; }
+.navbar {
+    background: #1c293b;
+    padding: 15px 20px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 25px;
+}
+.navbar a { color: #55d6be; text-decoration: none; margin-right: 14px; font-size: 14px; }
+h1, h2, h3 { color: #55d6be; margin-top: 0; }
+.subtitle { color: #bdc8d8; line-height: 1.6; margin-bottom: 20px; }
+.context-banner {
+    background: #173a3c;
+    border: 1px solid #2d6a6e;
+    color: #c8f5ed;
+    padding: 14px 18px;
+    border-radius: 10px;
+    margin-bottom: 22px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+.tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+.tab-btn {
+    background: #1c293b;
+    color: #cfd8e6;
+    border: 1px solid #35465d;
+    padding: 12px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    cursor: pointer;
+}
+.tab-btn.active {
+    background: #55d6be;
+    color: #101827;
+    border-color: #55d6be;
+}
+.panel {
+    background: #1c293b;
+    border: 1px solid #35465d;
+    border-radius: 12px;
+    padding: 24px;
+    margin-bottom: 22px;
+}
+.hidden { display: none; }
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 16px;
+}
+label { display: block; margin-bottom: 7px; color: #dce5ef; font-size: 14px; }
+input, select, textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 7px;
+    border: 1px solid #45546b;
+    background: #101827;
+    color: white;
+}
+textarea { min-height: 95px; resize: vertical; }
+.btn {
+    background: #55d6be;
+    color: #101827;
+    border: none;
+    padding: 13px 20px;
+    border-radius: 7px;
+    font-weight: bold;
+    cursor: pointer;
+    margin-top: 14px;
+}
+.btn:hover { opacity: 0.88; }
+.btn:disabled { opacity: 0.55; cursor: wait; }
+.btn-secondary {
+    background: #26364b;
+    color: #55d6be;
+    border: 1px solid #55d6be;
+}
+.grid-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 18px;
+    margin-top: 18px;
+}
+.card {
+    background: #152030;
+    border: 1px solid #35465d;
+    border-radius: 11px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+.badge {
+    display: inline-block;
+    background: #24364d;
+    color: #55d6be;
+    padding: 4px 10px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 10px;
+}
+.card ul { padding-left: 18px; color: #bdc8d8; line-height: 1.7; font-size: 14px; }
+.strategy-output {
+    background: #101827;
+    border: 1px solid #35465d;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 18px;
+    white-space: pre-wrap;
+    line-height: 1.75;
+    color: #e6eef8;
+}
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background: rgba(5, 10, 18, 0.8);
+    display: none;
+    align-items: center;
+    justify-content: center;
+    padding: 15px;
+    z-index: 1000;
+}
+.modal-box {
+    background: #1c293b;
+    border: 1px solid #55d6be;
+    border-radius: 12px;
+    max-width: 520px;
+    width: 100%;
+    padding: 24px;
+}
+.status-msg { color: #f2c879; margin-top: 12px; font-size: 14px; }
+.req-item {
+    background: #152030;
+    border: 1px solid #35465d;
+    border-radius: 10px;
+    padding: 16px;
+    margin-bottom: 12px;
+}
+</style>
+</head>
+<body>
+<div class="container">
+
+<div class="navbar">
+    <strong style="color:#55d6be;">Reality Simulator — Hybrid Growth Hub</strong>
+    <div>
+        <a href="dashboard.html">Dashboard</a>
+        <a href="business-information.html">Business Info</a>
+        <a href="ai-consultant.html">AI Consultant</a>
+        <a href="reports.html">Reports</a>
+    </div>
+</div>
+
+<h1>Marketing & Suppliers Hub</h1>
+<p class="subtitle">
+    <strong>Hybrid Model:</strong> Generate a complete AI marketing strategy tailored to your business data,
+    or connect directly with vetted Marketing Teams and Suppliers to execute and supply your business.
+</p>
+
+<div class="context-banner" id="businessContextBanner">Loading your business data...</div>
+
+<div class="tabs">
+    <button class="tab-btn active" onclick="switchTab('strategy', this)">1. AI Marketing Strategy</button>
+    <button class="tab-btn" onclick="switchTab('marketing', this)">2. Marketing Teams</button>
+    <button class="tab-btn" onclick="switchTab('suppliers', this)">3. Suppliers Directory</button>
+    <button class="tab-btn" onclick="switchTab('requests', this)">4. My Connection Requests</button>
+</div>
+
+<div id="tab-strategy" class="panel">
+    <h2>Generate Complete Marketing Strategy</h2>
+    <p class="subtitle">AI builds a step-by-step marketing strategy using your saved Business Info, Budget, and Financial Simulator numbers.</p>
+
+    <div class="form-grid">
+        <div>
+            <label>Primary Marketing Goal</label>
+            <select id="strategyGoal">
+                <option value="Launch & acquire first 100 customers">Launch & acquire first 100 customers</option>
+                <option value="Increase monthly sales & foot traffic">Increase monthly sales & foot traffic</option>
+                <option value="Build brand awareness & social media presence">Build brand awareness & social media presence</option>
+                <option value="Improve customer retention & repeat orders">Improve customer retention & repeat orders</option>
+            </select>
+        </div>
+        <div>
+            <label>Target Audience Details (Optional)</label>
+            <input type="text" id="strategyAudience" placeholder="e.g., University students & young professionals in Nasr City">
+        </div>
+        <div>
+            <label>Strategy Language</label>
+            <select id="strategyLang">
+                <option value="ar">العربية (Arabic)</option>
+                <option value="en">English</option>
+            </select>
+        </div>
+    </div>
+
+    <button class="btn" id="generateStrategyBtn" onclick="generateStrategy()">Generate Complete Strategy</button>
+    <div id="strategyStatus" class="status-msg"></div>
+
+    <div id="strategyResultBox" class="hidden">
+        <div class="strategy-output" id="strategyOutput"></div>
+        <button class="btn btn-secondary" onclick="handoffStrategyToTeam()">
+            Need Execution? Connect with a Marketing Team for This Strategy →
+        </button>
+    </div>
+
+    <div id="savedStrategiesSection" style="margin-top:28px;">
+        <h3>Previously Generated Strategies</h3>
+        <div id="savedStrategiesList" class="subtitle">Loading saved strategies...</div>
+    </div>
+</div>
+
+<div id="tab-marketing" class="panel hidden">
+    <h2>Connect with a Marketing Team</h2>
+    <p class="subtitle">Prefer an external team to execute your campaigns? Filter matched agencies and send a direct connection request.</p>
+
+    <div class="form-grid">
+        <div>
+            <label>Business Type</label>
+            <select id="mktTypeFilter" onchange="loadMarketingTeams()">
+                <option value="">All Business Types</option>
+                <option value="Cafe">Cafe</option>
+                <option value="Restaurant">Restaurant</option>
+                <option value="Salon">Salon</option>
+                <option value="Clinic">Clinic</option>
+                <option value="Training Center">Training Center</option>
+            </select>
+        </div>
+        <div>
+            <label>Max Monthly Budget (EGP)</label>
+            <input type="number" id="mktBudgetFilter" placeholder="e.g., 15000" oninput="loadMarketingTeams()">
+        </div>
+    </div>
+
+    <div id="marketingTeamsGrid" class="grid-cards"></div>
+</div>
+
+<div id="tab-suppliers" class="panel hidden">
+    <h2>Connect with Suppliers</h2>
+    <p class="subtitle">Find verified equipment, raw material, packaging, and POS suppliers matched to your business.</p>
+
+    <div class="form-grid">
+        <div>
+            <label>Business Type</label>
+            <select id="supTypeFilter" onchange="loadSuppliers()">
+                <option value="">All Business Types</option>
+                <option value="Cafe">Cafe</option>
+                <option value="Restaurant">Restaurant</option>
+                <option value="Salon">Salon</option>
+                <option value="Clinic">Clinic</option>
+                <option value="Training Center">Training Center</option>
+            </select>
+        </div>
+        <div>
+            <label>Search Material / Equipment</label>
+            <input type="text" id="supSearchFilter" placeholder="e.g., coffee, packaging, chairs, POS..." oninput="loadSuppliers()">
+        </div>
+    </div>
+
+    <div id="suppliersGrid" class="grid-cards"></div>
+</div>
+
+<div id="tab-requests" class="panel hidden">
+    <h2>My Marketing & Supplier Requests</h2>
+    <p class="subtitle">Track the status of your provider connection requests.</p>
+    <div id="myRequestsList">Loading...</div>
+</div>
+
+</div>
+
+<div class="modal-backdrop" id="connectModal">
+    <div class="modal-box">
+        <h2 id="modalTitle">Connect with Provider</h2>
+        <p id="modalSubtitle" class="subtitle"></p>
+
+        <input type="hidden" id="modalProviderType">
+        <input type="hidden" id="modalProviderId">
+        <input type="hidden" id="modalProviderName">
+
+        <label>Estimated Budget or Order Quantity</label>
+        <input type="text" id="modalBudgetQty" placeholder="e.g., 12,000 EGP/month or 1,000 custom cups">
+
+        <label>Preferred Contact Method</label>
+        <select id="modalContactMethod">
+            <option value="Phone / WhatsApp">Phone / WhatsApp</option>
+            <option value="Email">Email</option>
+            <option value="Online Meeting">Online Meeting</option>
+        </select>
+
+        <label>Project / Supply Requirements</label>
+        <textarea id="modalNotes" placeholder="Describe what you need from this marketing team or supplier..."></textarea>
+
+        <div style="display:flex; gap:10px; margin-top:14px;">
+            <button class="btn" id="modalSubmitBtn" onclick="submitConnectionRequest()">Submit Request</button>
+            <button class="btn btn-secondary" onclick="closeModal()">Cancel</button>
+        </div>
+        <div id="modalStatus" class="status-msg"></div>
+    </div>
+</div>
+
+<script>
+function savedData(key) {
+    try { return JSON.parse(localStorage.getItem(key) || "null"); }
+    catch (e) { return null; }
+}
+
+const user = savedData("loggedInUser");
+if (!user || !user.email) {
+    window.location.replace("login.html");
+}
+
+const business = savedData("businessData") || {};
+const finance = savedData("financialResults") || {};
+const budgetAlloc = savedData("budgetAllocation") || {};
+const scenarios = savedData("scenarioResults") || {};
+let latestStrategyId = null;
+
+(function initContext() {
+    const banner = document.getElementById("businessContextBanner");
+    if (business.businessName || business.businessType) {
+        banner.textContent =
+            "Active Project: " + (business.businessName || "Unnamed Business") +
+            " (" + (business.businessType || "General") +
+            (business.city ? " — " + business.city : "") + ")" +
+            (business.marketing ? " | Planned Marketing Budget: " + business.marketing + " EGP" : "");
+        if (business.businessType) {
+            document.getElementById("mktTypeFilter").value = business.businessType;
+            document.getElementById("supTypeFilter").value = business.businessType;
+        }
+    } else {
+        banner.textContent = "Tip: Complete Business Information & Financial Simulator first so AI strategies and provider matches use your exact numbers.";
+    }
+})();
+
+function switchTab(name, btn) {
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+    if (btn) btn.classList.add("active");
+    ["strategy", "marketing", "suppliers", "requests"].forEach(t => {
+        document.getElementById("tab-" + t).classList.toggle("hidden", t !== name);
+    });
+    if (name === "requests") loadMyRequests();
+}
+
+async function generateStrategy() {
+    const btn = document.getElementById("generateStrategyBtn");
+    const status = document.getElementById("strategyStatus");
+    const outBox = document.getElementById("strategyResultBox");
+    const out = document.getElementById("strategyOutput");
+
+    btn.disabled = true;
+    status.textContent = "Building complete marketing strategy from your business data...";
+
+    try {
+        const res = await fetch("/api/hybrid/marketing-strategy", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                goal: document.getElementById("strategyGoal").value,
+                targetAudience: document.getElementById("strategyAudience").value,
+                language: document.getElementById("strategyLang").value,
+                context: { business, finance, budget: budgetAlloc, scenarios }
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || "Failed to generate strategy.");
+
+        latestStrategyId = data.strategy.strategyId;
+        out.textContent = data.strategy.strategyText;
+        outBox.classList.remove("hidden");
+        status.textContent = "Strategy generated and saved to your account.";
+        loadSavedStrategies();
+    } catch (err) {
+        status.textContent = err.message;
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+function handoffStrategyToTeam() {
+    const teamsBtn = document.querySelectorAll(".tab-btn")[1];
+    switchTab("marketing", teamsBtn);
+}
+
+async function loadSavedStrategies() {
+    const container = document.getElementById("savedStrategiesList");
+    try {
+        const res = await fetch("/api/hybrid/strategies");
+        const data = await res.json();
+        if (!data.success || !data.strategies.length) {
+            container.textContent = "No strategies generated yet.";
+            return;
+        }
+        container.textContent = "";
+        data.strategies.forEach(s => {
+            const div = document.createElement("div");
+            div.className = "req-item";
+            const title = document.createElement("strong");
+            title.style.color = "#55d6be";
+            title.textContent = s.businessName + " (" + s.businessType + ") — " + new Date(s.createdAt).toLocaleDateString();
+            const p = document.createElement("p");
+            p.style.margin = "8px 0 0";
+            p.style.fontSize = "13px";
+            p.style.color = "#bdc8d8";
+            p.textContent = "Goal: " + (s.goal || "General Growth");
+            const viewBtn = document.createElement("button");
+            viewBtn.className = "btn btn-secondary";
+            viewBtn.style.padding = "8px 14px";
+            viewBtn.style.fontSize = "13px";
+            viewBtn.textContent = "View Strategy";
+            viewBtn.onclick = () => {
+                latestStrategyId = s.strategyId;
+                document.getElementById("strategyOutput").textContent = s.strategyText;
+                document.getElementById("strategyResultBox").classList.remove("hidden");
+                window.scrollTo({ top: 200, behavior: "smooth" });
+            };
+            div.appendChild(title);
+            div.appendChild(p);
+            div.appendChild(viewBtn);
+            container.appendChild(div);
+        });
+    } catch (e) {
+        container.textContent = "Could not load saved strategies.";
+    }
+}
+
+async function loadMarketingTeams() {
+    const grid = document.getElementById("marketingTeamsGrid");
+    const type = document.getElementById("mktTypeFilter").value;
+    const budget = document.getElementById("mktBudgetFilter").value;
+    const params = new URLSearchParams();
+    if (type) params.set("businessType", type);
+    if (budget) params.set("maxBudget", budget);
+
+    try {
+        const res = await fetch("/api/providers/marketing-teams?" + params.toString());
+        const data = await res.json();
+        grid.textContent = "";
+        if (!data.teams || !data.teams.length) {
+            grid.textContent = "No marketing teams match your current filters.";
+            return;
+        }
+        data.teams.forEach(team => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <div>
+                    <span class="badge">${team.city}</span>
+                    <h3>${team.name}</h3>
+                    <p style="color:#dce5ef;font-size:14px;">${team.specialty}</p>
+                    <p style="color:#55d6be;font-weight:bold;font-size:14px;">
+                        Budget Range: ${Number(team.minMonthlyBudget).toLocaleString()} – ${Number(team.maxMonthlyBudget).toLocaleString()} EGP/mo
+                    </p>
+                    <ul>${team.deliverables.map(d => "<li>" + d + "</li>").join("")}</ul>
+                </div>
+                <button class="btn" onclick="openConnectModal('marketing_team', '${team.id}', '${team.name.replace(/'/g, "\\'")}')">
+                    Connect with Team
+                </button>
+            `;
+            grid.appendChild(card);
+        });
+    } catch (e) {
+        grid.textContent = "Error loading marketing teams.";
+    }
+}
+
+async function loadSuppliers() {
+    const grid = document.getElementById("suppliersGrid");
+    const type = document.getElementById("supTypeFilter").value;
+    const search = document.getElementById("supSearchFilter").value;
+    const params = new URLSearchParams();
+    if (type) params.set("businessType", type);
+    if (search) params.set("search", search);
+
+    try {
+        const res = await fetch("/api/providers/suppliers?" + params.toString());
+        const data = await res.json();
+        grid.textContent = "";
+        if (!data.suppliers || !data.suppliers.length) {
+            grid.textContent = "No suppliers match your current filters.";
+            return;
+        }
+        data.suppliers.forEach(sup => {
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+                <div>
+                    <span class="badge">${sup.category}</span>
+                    <h3>${sup.name}</h3>
+                    <p style="color:#bdc8d8;font-size:13px;">Coverage: ${sup.city} | Lead Time: ${sup.leadTime}</p>
+                    <p style="color:#55d6be;font-weight:bold;font-size:13px;">MOQ: ${sup.moq}</p>
+                    <ul>${sup.items.map(i => "<li>" + i + "</li>").join("")}</ul>
+                </div>
+                <button class="btn" onclick="openConnectModal('supplier', '${sup.id}', '${sup.name.replace(/'/g, "\\'")}')">
+                    Request Supplier Quote
+                </button>
+            `;
+            grid.appendChild(card);
+        });
+    } catch (e) {
+        grid.textContent = "Error loading suppliers.";
+    }
+}
+
+function openConnectModal(type, id, name) {
+    document.getElementById("modalProviderType").value = type;
+    document.getElementById("modalProviderId").value = id;
+    document.getElementById("modalProviderName").value = name;
+    document.getElementById("modalTitle").textContent =
+        (type === "supplier" ? "Connect with Supplier: " : "Connect with Marketing Team: ") + name;
+    document.getElementById("modalSubtitle").textContent =
+        latestStrategyId && type === "marketing_team"
+            ? "Your latest generated AI Marketing Strategy (" + latestStrategyId + ") will be attached automatically."
+            : "Your business profile will be shared so the provider can prepare an accurate offer.";
+    document.getElementById("modalStatus").textContent = "";
+    document.getElementById("modalNotes").value = "";
+    document.getElementById("connectModal").style.display = "flex";
+}
+
+function closeModal() {
+    document.getElementById("connectModal").style.display = "none";
+}
+
+async function submitConnectionRequest() {
+    const btn = document.getElementById("modalSubmitBtn");
+    const status = document.getElementById("modalStatus");
+    const providerType = document.getElementById("modalProviderType").value;
+    const providerId = document.getElementById("modalProviderId").value;
+    const providerName = document.getElementById("modalProviderName").value;
+    const budgetOrQuantity = document.getElementById("modalBudgetQty").value;
+    const contactMethod = document.getElementById("modalContactMethod").value;
+    const notes = document.getElementById("modalNotes").value.trim();
+
+    if (!notes) {
+        status.textContent = "Please describe your requirements before submitting.";
+        return;
+    }
+
+    btn.disabled = true;
+    status.textContent = "Submitting request...";
+
+    try {
+        const res = await fetch("/api/hybrid/connect-request", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                providerType,
+                providerId,
+                providerName,
+                businessName: business.businessName || "",
+                businessType: business.businessType || "",
+                budgetOrQuantity,
+                contactMethod,
+                notes,
+                attachedStrategyId: providerType === "marketing_team" ? latestStrategyId : null
+            })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.success) throw new Error(data.message || "Submission failed.");
+
+        status.textContent = "Request submitted! ID: " + data.request.requestId;
+        setTimeout(() => {
+            closeModal();
+            switchTab("requests", document.querySelectorAll(".tab-btn")[3]);
+        }, 900);
+    } catch (err) {
+        status.textContent = err.message;
+    } finally {
+        btn.disabled = false;
+    }
+}
+
+async function loadMyRequests() {
+    const container = document.getElementById("myRequestsList");
+    try {
+        const res = await fetch("/api/hybrid/my-requests");
+        const data = await res.json();
+        if (!data.success || !data.requests.length) {
+            container.textContent = "You have not submitted any marketing team or supplier requests yet.";
+            return;
+        }
+        container.textContent = "";
+        data.requests.forEach(r => {
+            const div = document.createElement("div");
+            div.className = "req-item";
+            const label = r.providerType === "supplier" ? "Supplier" : "Marketing Team";
+            div.innerHTML = `
+                <strong style="color:#55d6be;">[${label}] ${r.providerName}</strong>
+                <span style="float:right;color:#f2c879;font-weight:bold;">${r.status}</span>
+                <p style="margin:8px 0 4px;font-size:13px;color:#bdc8d8;">
+                    Request ID: ${r.requestId} | Budget/Qty: ${r.budgetOrQuantity || "N/A"} | Contact: ${r.contactMethod}
+                </p>
+                <p style="margin:4px 0 0;font-size:14px;color:#e6eef8;">${r.notes}</p>
+            `;
+            container.appendChild(div);
+        });
+    } catch (e) {
+        container.textContent = "Could not load requests.";
+    }
+}
+
+loadSavedStrategies();
+loadMarketingTeams();
+loadSuppliers();
+</script>
+</body>
+</html>

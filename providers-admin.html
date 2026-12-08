@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Marketing & Suppliers Admin | Reality Simulator</title>
+<style>
+* { box-sizing: border-box; font-family: Arial, sans-serif; }
+body { background: #0b1220; color: white; padding: 25px; }
+.container { max-width: 1100px; margin: auto; }
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 25px; flex-wrap: wrap; gap: 12px; }
+h1, h2 { color: #20c9b5; }
+.card { background: #111d30; border: 1px solid #26374d; border-radius: 10px; padding: 20px; margin-bottom: 16px; }
+select, button, input { padding: 11px; border-radius: 7px; border: 1px solid #40516a; background: #1b2a40; color: white; margin-right: 8px; }
+button { background: #20c9b5; color: #07131c; font-weight: bold; border: none; cursor: pointer; }
+a { color: #20c9b5; text-decoration: none; }
+#loginBox { display: none; max-width: 400px; }
+</style>
+</head>
+<body>
+<div class="container">
+<header>
+    <h2>REALITY SIMULATOR — PROVIDERS ADMIN</h2>
+    <div>
+        <a href="admin-dashboard.html" style="margin-right:15px;">Analytics</a>
+        <a href="consultant-admin.html">Consultant Admin</a>
+    </div>
+</header>
+
+<h1>Marketing & Supplier Connection Requests</h1>
+
+<div id="loginBox" class="card">
+    <h3>Admin Login</h3>
+    <input type="password" id="adminPass" placeholder="Admin password">
+    <button onclick="adminLogin()">Login</button>
+    <p id="loginErr" style="color:#ff8a8a;"></p>
+</div>
+
+<button onclick="loadAll()">Refresh Requests</button>
+<p id="msg" style="color:#f2c879;"></p>
+<div id="list"></div>
+</div>
+
+<script>
+const statuses = [
+    "Submitted - Awaiting Review",
+    "Matched with Provider",
+    "Connected - In Progress",
+    "Completed",
+    "Cancelled"
+];
+
+async function adminLogin() {
+    const res = await fetch("/api/admin/login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ password: document.getElementById("adminPass").value })
+    });
+    const d = await res.json();
+    if (d.success) {
+        document.getElementById("loginBox").style.display = "none";
+        loadAll();
+    } else {
+        document.getElementById("loginErr").textContent = d.message || "Invalid password.";
+    }
+}
+
+async function loadAll() {
+    const res = await fetch("/api/admin/service-requests");
+    if (res.status === 401) {
+        document.getElementById("loginBox").style.display = "block";
+        return;
+    }
+    const data = await res.json();
+    const list = document.getElementById("list");
+    list.textContent = "";
+    if (!data.requests || !data.requests.length) {
+        list.textContent = "No marketing or supplier requests yet.";
+        return;
+    }
+    data.requests.forEach(r => {
+        const div = document.createElement("div");
+        div.className = "card";
+        const typeLabel = r.providerType === "supplier" ? "SUPPLIER" : "MARKETING TEAM";
+        div.innerHTML = `
+            <h3>[${typeLabel}] ${r.providerName} — ${r.requestId}</h3>
+            <p><strong>Customer:</strong> ${r.customerName} (${r.customerEmail} | ${r.customerPhone || "No phone"})</p>
+            <p><strong>Business:</strong> ${r.businessName} (${r.businessType}) | <strong>Budget/Qty:</strong> ${r.budgetOrQuantity || "N/A"}</p>
+            <p><strong>Notes:</strong> ${r.notes}</p>
+            ${r.attachedStrategyId ? `<p><strong>Attached Strategy ID:</strong> ${r.attachedStrategyId}</p>` : ""}
+            <p style="color:#f2c879;"><strong>Current Status:</strong> ${r.status}</p>
+        `;
+        const sel = document.createElement("select");
+        statuses.forEach(st => {
+            const opt = document.createElement("option");
+            opt.value = st;
+            opt.textContent = st;
+            if (st === r.status) opt.selected = true;
+            sel.appendChild(opt);
+        });
+        const btn = document.createElement("button");
+        btn.textContent = "Update Status";
+        btn.onclick = async () => {
+            const uRes = await fetch("/api/admin/service-requests/" + encodeURIComponent(r.requestId) + "/status", {
+                method: "PATCH",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ status: sel.value })
+            });
+            const uData = await uRes.json();
+            document.getElementById("msg").textContent = uData.success ? "Updated " + r.requestId : (uData.message || "Error");
+            loadAll();
+        };
+        div.appendChild(sel);
+        div.appendChild(btn);
+        list.appendChild(div);
+    });
+}
+loadAll();
+</script>
+</body>
+</html>
